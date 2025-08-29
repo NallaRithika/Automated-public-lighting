@@ -1,0 +1,14 @@
+#define sensorPin A5
+#define light 13
+int sensorValue;void setup(){
+pinMode(light,OUTPUT);
+pinMode(sensorPin,INPUT);
+Serial.begin(115200);}
+void loop(){
+sensorValue = analogRead(sensorPin);   Serial.println(sensorValue);
+// check if it is dark then switch on the light else let it remain off
+if (sensorValue <100)
+digitalWrite(light,HIGH);
+else
+digitalWrite(light,LOW);
+}
